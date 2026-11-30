@@ -62,3 +62,7 @@ code from a git checkout, you can launch any of the commands like:
    [virt-manager](https://virt-manager.org/) website.
  - See the [CONTRIBUTING.md](CONTRIBUTING.md) file for info about submitting patches or
    contributing translations.
+
+## 웹에서 부팅
+
+[33modeling 게스트 워크벤치](https://33modeling.pages.dev/guest-workbench/)에서 BIOS 부팅 가능한 x86 ISO 또는 RAW 디스크를 선택합니다. 파일을 생략하면 내장 부팅 예제가 시작됩니다. 정지·재개, 재시작, 전원 끄기, 상태 다운로드와 복원을 지원합니다. v86 0.5.494와 SeaBIOS를 브라우저 안에서 실행합니다. VMDK와 KVM 가속은 데스크톱 실행 경로에서 사용하세요.
