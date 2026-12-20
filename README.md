@@ -1,5 +1,7 @@
 # Guest Workbench
 
+> **에이전트 작업 안내** · 수정 전 [AGENTS.md](./AGENTS.md)를 먼저 읽고 작업할 하위 폴더의 지침도 확인하세요. 자동으로 읽지 않는 도구에서는 첫 요청에 `저장소 루트의 AGENTS.md와 작업 경로의 하위 지침을 먼저 읽고 진행해.`를 덧붙이세요.
+
 VMware Workstation과 유사한 로컬 가상 머신 관리 환경입니다. 기반 관리자는 virt-manager이고, 단일 VMDK를 임시 부팅하는 한국어 도구를 추가했습니다. Linux x86-64에서 Python 3, python3-tk, qemu-utils, qemu-system-x86, qemu-system-gui를 사용합니다.
 
 ```sh
