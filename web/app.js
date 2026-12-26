@@ -7,7 +7,36 @@ let ready = false;
 let paused = false;
 let busy = false;
 
+// 같은 화면 노드를 확대하므로 게스트를 다시 시작하거나 가상 디스크를 바꾸지 않는다.
+const consolePanel = screen.parentElement;
+const expand = document.createElement('button');
+expand.id = 'expand';
+expand.type = 'button';
+expand.setAttribute('aria-controls', 'screen');
+screen.before(expand);
+let enlarged = false;
+function resizeConsole(enabled) {
+  enlarged = enabled;
+  consolePanel.classList.toggle('console-expanded', enabled);
+  expand.textContent = enabled ? '기본 크기로' : '콘솔 확대';
+  expand.setAttribute('aria-pressed', String(enabled));
+}
+expand.onclick = () => {
+  resizeConsole(!enlarged);
+  if (enlarged) screen.focus();
+  else expand.focus({preventScroll: true});
+};
+consolePanel.addEventListener('keydown', event => {
+  if (!enlarged || event.key !== 'Escape' || event.shiftKey || screen.contains(event.target)) return;
+  event.preventDefault();
+  resizeConsole(false);
+  expand.focus();
+});
+resizeConsole(false);
+
 function setControls() {
+  expand.disabled = !ready || busy;
+  if (!ready && enlarged) resizeConsole(false);
   for (const id of machineControls) el(id).disabled = !ready || busy;
   for (const id of bootControls) el(id).disabled = Boolean(vm) || busy;
 }
@@ -73,7 +102,7 @@ screen.addEventListener('keydown', event => {
   if (!event.shiftKey || event.key !== 'Escape') return;
   event.preventDefault();
   event.stopPropagation();
-  const target = el('pause').disabled ? el('ram') : el('pause');
+  const target = enlarged ? expand : el('pause').disabled ? el('ram') : el('pause');
   if (target.disabled) screen.blur();
   else target.focus();
 });
