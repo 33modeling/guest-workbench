@@ -51,3 +51,11 @@ Guest Workbench — VMware Workstation과 유사한 로컬 가상 머신 관리 
 - 자동화 정의 · `.github/workflows/ci.yml`, `.github/workflows/codespell.yml`, `.github/workflows/pre-commit.yml`. 트리거와 작업 경로를 읽고 배포·외부 쓰기 단계를 로컬 테스트로 실행하지 않는다.
 - 작업 전후 `git status --short`로 기존 변경을 구분한다. `git diff --cached --check`와 `git diff --cached --stat`으로 커밋 범위를 확인한다. 실행한 검사와 미실행 사유를 구분하고 인증값과 개인 자료는 제외한다.
 <!-- repo-navigation:end -->
+
+<!-- guide-maintenance:begin -->
+## 작업 지침을 갱신할 때
+
+- 설정 입력과 생성 결과를 대조하고 실제 게스트를 기동하지 않는 검사와 기기 검증을 구분한다. (`meson.build`, `tests/`)
+- 원본이나 생성 경로가 바뀌면 이 문서의 해당 경로와 검증 방법을 갱신한다. 실행 명령은 작업 위치와 통과 기준을 함께 적고 배포 단계가 있으면 반영 대상까지 확인한다.
+- 새 저장소를 만들면 그 코드와 설정을 조사해 첫 커밋에 루트 `AGENTS.md`를 포함한다. 목적, 편집 원본과 생성물, 검증한 명령과 통과 기준, 해당하는 배포 절차를 적고 첫 푸시 후 원격 파일을 확인한다.
+<!-- guide-maintenance:end -->
